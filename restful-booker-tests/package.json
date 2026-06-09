@@ -1,0 +1,33 @@
+{
+  "name": "restful-booker-api-tests",
+  "version": "2.0.0",
+  "description": "Complete API test suite for Restful Booker — Jest + Postman/Newman",
+  "scripts": {
+    "test": "jest --runInBand --forceExit",
+    "test:auth": "jest tests/auth.test.js --runInBand --forceExit",
+    "test:booking": "jest tests/booking.test.js --runInBand --forceExit",
+    "test:crud": "jest tests/booking-crud.test.js --runInBand --forceExit",
+    "test:health": "jest tests/health.test.js --runInBand --forceExit",
+    "test:edge": "jest tests/edge-cases.test.js --runInBand --forceExit",
+    "test:verbose": "jest --runInBand --forceExit --verbose",
+    "test:ci": "jest --runInBand --forceExit --ci --reporters=default --reporters=jest-junit",
+    "postman": "newman run postman/Restful-Booker.postman_collection.json --environment postman/Restful-Booker.postman_environment.json --reporters cli",
+    "postman:report": "mkdir -p reports && newman run postman/Restful-Booker.postman_collection.json --environment postman/Restful-Booker.postman_environment.json --reporters cli,htmlextra --reporter-htmlextra-export reports/newman-report.html",
+    "test:all": "npm test && npm run postman"
+  },
+  "keywords": ["api", "testing", "restful-booker", "jest", "postman", "newman"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-junit": "^16.0.0"
+  },
+  "dependencies": {
+    "node-fetch": "^2.7.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testTimeout": 30000,
+    "reporters": ["default"]
+  }
+}
